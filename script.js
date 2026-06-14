@@ -10,15 +10,36 @@ let titleIndex = 0;
 let charIndex = 0;
 let typingForward = true;
 
-const openMenu = () => navMenu.classList.add('open');
-const closeMenu = () => navMenu.classList.remove('open');
+const openMenu = () => {
+  navMenu.classList.add('open');
+  document.body.classList.add('nav-open');
+  navToggle.setAttribute('aria-expanded', 'true');
+  navMenu.setAttribute('aria-hidden', 'false');
+};
+
+const closeMenu = () => {
+  navMenu.classList.remove('open');
+  document.body.classList.remove('nav-open');
+  navToggle.setAttribute('aria-expanded', 'false');
+  navMenu.setAttribute('aria-hidden', 'true');
+};
 
 navToggle.addEventListener('click', () => {
   navMenu.classList.toggle('open');
+  const isOpen = navMenu.classList.contains('open');
+  document.body.classList.toggle('nav-open', isOpen);
+  navToggle.setAttribute('aria-expanded', String(isOpen));
+  navMenu.setAttribute('aria-hidden', String(!isOpen));
 });
 
 navLinks.forEach((link) => {
   link.addEventListener('click', () => closeMenu());
+});
+
+window.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && navMenu.classList.contains('open')) {
+    closeMenu();
+  }
 });
 
 function updateTyping() {
