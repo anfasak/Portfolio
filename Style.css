@@ -1147,13 +1147,90 @@ button {
   }
 }
 
+@media (max-width: 768px) {
+  .container {
+    padding-inline: 1rem;
+  }
+
+  .hero {
+    padding: 2rem 0 1rem;
+    gap: 1.5rem;
+  }
+
+  .hero-copy {
+    max-width: 100%;
+  }
+
+  .hero-visual {
+    min-height: auto;
+    width: 100%;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+
+  .hero-text {
+    font-size: clamp(0.95rem, 2.3vw, 1.05rem);
+  }
+
+  .about-copy,
+  .about-metrics,
+  .contact-info,
+  .contact-form,
+  .project-card,
+  .certificate-card,
+  .activity-card {
+    padding: 1.5rem;
+  }
+
+  .skills-grid,
+  .projects-grid,
+  .certificates-grid,
+  .activities-grid,
+  .about-content,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .skill-card {
+    min-height: auto;
+  }
+
+  .contact-form .btn {
+    width: 100%;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-social {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .project-actions {
+    justify-content: flex-start;
+  }
+}
+
 @media (max-width: 540px) {
   .nav-container {
     padding: 0.85rem 0;
   }
 
+  .hero {
+    padding-top: 1rem;
+  }
+
   .hero h1 {
     font-size: 2.8rem;
+  }
+
+  .nav-menu {
+    max-width: 100vw;
   }
 
   .project-card,
@@ -1161,6 +1238,141 @@ button {
   .activity-card {
     border-radius: 24px;
   }
+
+  .section {
+    padding: 2rem 0;
+  }
+
+  .section-header {
+    margin-bottom: 2rem;
+  }
+
+  .social-list {
+    justify-content: center;
+  }
+
+  .contact-info,
+  .contact-form,
+  .footer-content,
+  .footer-social {
+    width: 100%;
+  }
+}
+
+@media (max-width: 425px) {
+  .section {
+    padding: 1.5rem 0;
+  }
+
+  .about-copy,
+  .about-metrics,
+  .skill-card,
+  .project-copy,
+  .certificate-card,
+  .activity-card,
+  .contact-info,
+  .contact-form {
+    padding: 1.25rem;
+  }
+
+  .project-copy {
+    padding: 1.25rem 1rem 1.25rem;
+  }
+
+  .certificate-thumb {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  .nav-menu {
+    padding: 5.5rem 1rem 1rem;
+  }
+
+  .nav-list a {
+    padding: 0.95rem 0;
+  }
+}
+
+@media (max-width: 375px) {
+  .hero h1 {
+    font-size: 2.4rem;
+  }
+
+  .hero-type {
+    font-size: 1rem;
+  }
+
+  .hero-text {
+    font-size: 0.98rem;
+  }
+
+  .eyebrow,
+  .section-label,
+  .project-tech,
+  .metric-card h3 {
+    font-size: clamp(0.75rem, 2.5vw, 0.95rem);
+  }
+
+  .project-actions {
+    gap: 0.6rem;
+  }
+
+  .footer-content {
+    gap: 0.75rem;
+  }
+}
+
+@media (max-width: 320px) {
+  .nav-toggle {
+    transform: scale(0.95);
+  }
+
+  .hero,
+  .about-content,
+  .skills-grid,
+  .projects-grid,
+  .certificates-grid,
+  .activities-grid,
+  .contact-grid {
+    gap: 1rem;
+  }
+
+  .hero-buttons {
+    gap: 0.75rem;
+  }
+
+  .btn,
+  .theme-toggle {
+    width: 100%;
+  }
+
+  .hero-copy,
+  .project-copy {
+    padding: 0;
+  }
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.nav-menu {
+  max-width: 100vw;
+}
+
+.nav-menu.open {
+  transform: translateX(0);
+}
+
+.nav-list a {
+  word-break: break-word;
+}
+
+.contact-item span,
+.footer-social a {
+  word-break: break-word;
 }
 
 body.light {
